@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 13% 18%;
+    --foreground: 220 13% 85%;
+
+    --card: 220 13% 21%;
+    --card-foreground: 220 13% 85%;
+
+    --popover: 220 13% 21%;
+    --popover-foreground: 220 13% 85%;
+
+    --primary: 207 82% 66%;
+    --primary-foreground: 220 13% 10%;
+
+    --secondary: 220 13% 24%;
+    --secondary-foreground: 220 13% 75%;
+
+    --muted: 220 13% 24%;
+    --muted-foreground: 220 13% 55%;
+
+    --accent: 220 13% 28%;
+    --accent-foreground: 220 13% 85%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 26%;
+    --input: 220 13% 26%;
+    --ring: 207 82% 66%;
+
+    --radius: 0.25rem;
+
+    /* VS Code specific tokens */
+    --vscode-bg: 220 13% 18%;
+    --vscode-sidebar: 220 13% 15%;
+    --vscode-activity: 220 13% 12%;
+    --vscode-editor: 220 13% 18%;
+    --vscode-tab-active: 220 13% 18%;
+    --vscode-tab-inactive: 220 13% 15%;
+    --vscode-tab-border: 220 13% 26%;
+    --vscode-statusbar: 234 56% 40%;
+    --vscode-titlebar: 220 13% 12%;
+    --vscode-terminal: 220 13% 12%;
+    --vscode-line-number: 220 13% 40%;
+    --vscode-line-highlight: 220 13% 22%;
+    --vscode-selection: 207 82% 66% / 0.15;
+    --vscode-minimap: 220 13% 16%;
+
+    /* Syntax colors */
+    --syntax-keyword: 207 82% 66%;
+    --syntax-string: 29 80% 63%;
+    --syntax-number: 96 50% 60%;
+    --syntax-function: 51 80% 65%;
+    --syntax-variable: 187 60% 65%;
+    --syntax-comment: 220 13% 45%;
+    --syntax-type: 96 50% 60%;
+    --syntax-property: 187 60% 65%;
+    --syntax-bracket: 51 80% 65%;
+    --syntax-tag: 207 82% 66%;
+    --syntax-operator: 220 13% 85%;
+
+    --sidebar-background: 220 13% 15%;
+    --sidebar-foreground: 220 13% 75%;
+    --sidebar-primary: 207 82% 66%;
+    --sidebar-primary-foreground: 220 13% 10%;
+    --sidebar-accent: 220 13% 22%;
+    --sidebar-accent-foreground: 220 13% 85%;
+    --sidebar-border: 220 13% 26%;
+    --sidebar-ring: 207 82% 66%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+  code, .font-code {
+    font-family: 'Fira Code', monospace;
+  }
+}
+
+/* Custom scrollbar for VS Code feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(220 13% 15%);
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(220 13% 30%);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(220 13% 40%);
+}
+
+/* Typing animation */
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: hsl(220 13% 85%) }
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+.typing-effect {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid hsl(220 13% 85%);
+  animation: typing 2s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+/* Line number gutter */
+.line-number {
+  color: hsl(var(--vscode-line-number));
+  user-select: none;
+  text-align: right;
+  min-width: 3rem;
+  padding-right: 1rem;
+  font-family: 'Fira Code', monospace;
+}
+
+/* Tab close animation */
+.tab-enter {
+  animation: tabSlideIn 0.2s ease-out;
+}
+
+@keyframes tabSlideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
